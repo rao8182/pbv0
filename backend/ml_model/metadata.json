@@ -1,0 +1,46 @@
+{
+  "feature_columns": [
+    "breed_encoded",
+    "pashu_type_encoded",
+    "byaat_encoded",
+    "lactation_stage_encoded",
+    "milk_capacity_encoded",
+    "is_pregnant",
+    "calf_status_encoded",
+    "month_sin",
+    "month_cos",
+    "month_num"
+  ],
+  "lactation_stages": [
+    "Fresh Calved (0\u201330 days)",
+    "1\u20133 Months",
+    "4\u20136 Months",
+    "7\u20139 Months",
+    "10+ Months"
+  ],
+  "byaat_order": [
+    "1st",
+    "2nd",
+    "3rd",
+    "4th+"
+  ],
+  "milk_capacity_order": [
+    "Up to 10L",
+    "10\u201313L",
+    "13\u201316L"
+  ],
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ]
+}

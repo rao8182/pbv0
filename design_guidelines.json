@@ -1,0 +1,136 @@
+{
+  "identity": {
+    "name": "E1",
+    "archetype": "Organic Fintech",
+    "core_principles": [
+      "Trust through Clarity",
+      "Mobile-First Functionality",
+      "Visuals over Text",
+      "Fintech Precision meets Rural Warmth"
+    ]
+  },
+  "context": {
+    "app_name": "PashuBazaar Trends",
+    "target_audience": "Indian Cattle Farmers & Dairy Business Owners",
+    "primary_device": "Mobile (Android)",
+    "language_style": "Hinglish (Professional yet accessible)",
+    "emotional_tone": "Prosperous, Trustworthy, Modern, Simple"
+  },
+  "typography": {
+    "font_family_heading": "Merriweather, serif",
+    "font_family_body": "Manrope, sans-serif",
+    "scale": {
+      "h1": "text-3xl md:text-5xl font-bold tracking-tight text-primary",
+      "h2": "text-2xl md:text-3xl font-semibold text-foreground",
+      "h3": "text-xl font-medium text-foreground",
+      "body": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-sm text-muted-foreground",
+      "price": "font-mono font-bold tracking-tight"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#C05621",
+        "foreground": "#FFFFFF",
+        "description": "Deep Clay/Terracotta - Represents earth and traditional construction"
+      },
+      "secondary": {
+        "DEFAULT": "#2F855A",
+        "foreground": "#FFFFFF",
+        "description": "Prosperity Green - Represents crops and profit"
+      },
+      "accent": {
+        "DEFAULT": "#D69E2E",
+        "foreground": "#1A202C",
+        "description": "Marigold/Gold - Represents wealth and auspiciousness"
+      },
+      "background": "#F7F5F0",
+      "foreground": "#1A202C",
+      "card": "#FFFFFF",
+      "muted": "#E2E8F0",
+      "border": "#CBD5E0"
+    },
+    "chart_colors": {
+      "trend_line": "#2F855A",
+      "prediction_area": "#C6F6D5",
+      "high_point": "#C05621",
+      "low_point": "#E53E3E"
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-br from-[#F7F5F0] to-[#EDDBC0]",
+      "card_highlight": "bg-gradient-to-r from-white to-[#F7F5F0]"
+    }
+  },
+  "layout": {
+    "spacing_system": "Generous (p-4 to p-8)",
+    "container_style": "max-w-md mx-auto md:max-w-5xl md:grid md:grid-cols-12 md:gap-8",
+    "grid_strategy": "Bento Grid (Mobile: Stacked, Desktop: Asymmetrical Grid)",
+    "border_radius": "rounded-xl"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 shadow-lg hover:shadow-xl transition-all duration-300 rounded-full px-8 py-3 font-semibold",
+      "secondary": "bg-white text-primary border-2 border-primary hover:bg-primary/5 transition-all duration-300 rounded-full px-8 py-3 font-medium"
+    },
+    "cards": {
+      "base": "bg-white border border-border/60 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl p-6 relative overflow-hidden",
+      "interactive": "cursor-pointer hover:border-primary/50 hover:bg-primary/5 group"
+    },
+    "inputs": {
+      "style": "h-12 bg-white border-input focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg text-lg",
+      "label": "text-sm font-medium text-foreground mb-2 block"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay on background to reduce digital sterility",
+    "shadows": "shadow-[0_4px_14px_0_rgba(0,0,0,0.05)]",
+    "glassmorphism": "backdrop-blur-md bg-white/70 border-white/20 for sticky headers and overlays"
+  },
+  "images": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1766716946030-5869da2a0ead?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBmYXJtZXIlMjB3aXRoJTIwY2F0dGxlJTIwdXNpbmclMjBwaG9uZSUyMGhhcHB5fGVufDB8fHx8MTc3MTk2MTEzMHww&ixlib=rb-4.1.0&q=85",
+      "alt": "Indian farmer using mobile phone",
+      "position": "Hero Section Background or Side Image"
+    },
+    "cattle": [
+      {
+        "type": "Murrah Buffalo",
+        "url": "https://images.pexels.com/photos/21966883/pexels-photo-21966883.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "use_case": "Input selection card for Buffalo"
+      },
+      {
+        "type": "Jersey Cow",
+        "url": "https://images.pexels.com/photos/7931830/pexels-photo-7931830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "use_case": "Input selection card for Jersey Cow"
+      },
+      {
+        "type": "Desi Cow",
+        "url": "https://images.pexels.com/photos/21377981/pexels-photo-21377981.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "use_case": "Input selection card for Desi/Native Cow"
+      }
+    ]
+  },
+  "libraries": {
+    "charts": "recharts (Use LineChart for trends, BarChart for monthly comparison)",
+    "animations": "framer-motion (for page transitions and card hover effects)",
+    "icons": "lucide-react (Use crisp, stroke-based icons)",
+    "ui_framework": "shadcn/ui (Heavily customized with above colors)"
+  },
+  "instructions_to_main_agent": [
+    "1. Setup Tailwind Colors: Update `tailwind.config.js` with the custom palette provided above.",
+    "2. Theme: Force LIGHT MODE default. Dark mode can be an option but prioritize light mode readability.",
+    "3. Font Setup: Import 'Merriweather' and 'Manrope' from Google Fonts in `index.css`.",
+    "4. Form Design: Implement the input form as a 'Multi-step Wizard' rather than a long scroll. Step 1: Type & Breed, Step 2: Biological Details (Calf, Lactation), Step 3: Production (Milk).",
+    "5. Results Page: The result should look like a 'Stock Market Asset' page. Big bold numbers, green arrows for profit, red for caution.",
+    "6. AI Insights: Use a 'Chat Bubble' or 'Advisor Note' style UI for the AI insights section, using the Gold/Marigold accent color.",
+    "7. Hinglish: Ensure UI labels support mixed script if needed, but primarily use English alphabet for Hindi words (e.g., 'Byaat' instead of 'ब्यात') for consistency unless Devnagari is requested."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Do not use generic 'Inter' font.",
+    "Do not make buttons default blue.",
+    "Use generous padding (p-6, p-8) inside cards.",
+    "Ensure all text has sufficient contrast (WCAG AA).",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}

@@ -1,0 +1,138 @@
+<analysis>**original_problem_statement:**
+The user wants to build a PashuBazaar Trends application to serve as a production-grade lifecycle price prediction engine for a cattle marketplace.
+
+**PRODUCT REQUIREMENTS:**
+1.  **15-Month Price Trend**: Predict a 15-month price trajectory for a user's buffalo/cow based on its biological lifecycle (lactation, pregnancy, parity) and market seasonality. The UI should display the chart with clear month-year labels. The start date of this trend should be configurable by the user.
+2.  **Input Form**: A multi-step form for the user to enter cattle details: Pashu Type, Breed, Byaat (Parity), Calf Status, Lactation Stage, Milk Capacity, and Pregnancy Status.
+3.  **Lifecycle Trend Graph**: A graph showing how a cattle's price varies with age across its entire productive life.
+4.  **Full Biological Lifecycle Price Graph**: A comprehensive visualization showing the price of a single animal from birth to old age (0-120 months).
+5.  **ROI Intelligence Layer**: A feature to overlay on the 15-month trend chart that calculates and displays Capital ROI, Cashflow ROI, and Risk-Adjusted ROI.
+6.  **User-Based ROI Intelligence (Actual Investment Mode)**: Allows users to input their actual purchase details (date and price) to track the performance of their real investments.
+7.  **Monthly Trend Visualization**: A granular, month-by-month breakdown of the 15-month trend, showing price, lifecycle state, and ROI metrics in both a chart and a table. All calculations in this view must be relative to the user-provided purchase date.
+8.  **Pricing Logic**: The pricing model must be a deterministic, rule-based engine that is biology-first, with milk yield and lifecycle stage as primary drivers.
+9.  **AI Expert Ki Salah**: Each feature should be accompanied by a Hinglish explanation of the trends, providing actionable insights for farmers.
+10. **UI/UX**: The UI should be clean, modern, and primarily in Hinglish for user-facing text. It should include user-editable assumptions for ROI calculations.
+
+**User's preferred language**: English for conversation, Hinglish for the application's UI.
+
+**what currently exists?**
+A full-stack application with a React frontend and a FastAPI backend. The application features a sophisticated rule-based pricing engine in . The frontend includes a multi-step form and a dashboard with several interactive components:
+1.  A Monthly Trend Visualization component that displays a 15-month price projection with a detailed monthly breakdown table and advanced ROI metrics.
+2.  A Full Lifecycle Graph showing an animal's value from birth to old age.
+3.  An Actual Investment ROI feature that allows users to track the performance of their purchased animals.
+4.  The backend has been updated to support generating the 15-month trajectory from a dynamic user-specified start date.
+
+**Last working item**:
+- **Last item agent was working**: The user requested that the 15-month ROI trend chart should dynamically update to start from a user-specified purchase month and year, and project 14 months forward from there. The agent was in the middle of implementing this. It had updated the backend API and logic, and was beginning to modify the frontend  component to re-fetch the data when the user sets a purchase date.
+- **Status**: IN PROGRESS
+- **Agent Testing Done**: N
+- **Which testing method agent to use?**: both. The backend should be tested with  to ensure the  parameter works correctly. The frontend requires testing with the  tool to verify that the chart re-renders with the new data from the API call.
+- **User Testing Done**: N
+
+**All Pending/In progress Issue list**:
+- **Issue 1: Complete implementation of Dynamic 15-Month Trajectory (P0)**
+    - **Description**: The 15-month trend chart needs to be re-rendered based on the user's specified purchase date. The backend logic is partially updated, but the frontend component  does not yet trigger a new API call to fetch the updated trajectory when the purchase date changes.
+    - **Attempted fixes**: The agent updated  to accept a  in the  endpoint and modified  to use this date. It started adding a  hook to  to handle the data fetching.
+    - **Next debug checklist**:
+        1.  Complete the implementation in .
+        2.  Ensure the  hook correctly captures changes to the  (specifically the purchase date).
+        3.  Trigger a new API call to  with the  and the new .
+        4.  Update the component's state (, ) with the new data returned from the API.
+        5.  Test the full end-to-end flow: enter cattle details, then enter a purchase date, and verify the chart and table update to show a new 15-month period starting from the purchase date.
+    - **Why fix this issue and what will be achieved with the fix?**: This will fulfill a core user requirement to analyze price trends starting from a specific point in time, making the tool much more flexible and powerful for investment analysis.
+    - **Status**: IN PROGRESS
+    - **Is recurring issue?**: N
+    - **Should Test frontend/backend/both after fix?**: Both
+    - **Blocked on other issue**: None
+
+**In progress Task List**:
+- **Task 1: Complete implementation of Dynamic 15-Month Trajectory (P0)**
+    - **Where to resume**: . The agent was adding the logic to fetch new trajectory data when investment details are updated. The  prop also needs to be passed down to this component to make the API call.
+    - **What will be achieved with this?**: The main price trend chart will become fully dynamic, starting its 15-month projection from any date the user selects.
+    - **Status**: IN PROGRESS
+    - **Should Test frontend/backend/both after fix?**: Both
+    - **Blocked on something**: None
+
+**Upcoming and Future Tasks**
+- **Upcoming Tasks:**
+    - **Task 1: Add Support for Other Cattle Breeds (P1)**: Integrate new cattle breeds (e.g., HF Cow, Jersey Cow, Sahiwal) into the pricing model by updating  with breed-specific parameters (base price, milk tiers, lifecycle timing, etc.).
+
+**Completed work in this session**
+- **3-Layer ROI Intelligence Engine**: Implemented Capital ROI, Cashflow ROI, and Risk-Adjusted ROI calculations in the backend and displayed them on the frontend.
+- **User-Based ROI Intelligence**: Created a feature for users to input their actual purchase price and date to track real investment performance.
+- **Monthly Trend Visualization**: Built a new detailed view with a month-by-month breakdown table, enhanced chart with event markers, and an ROI heatmap.
+- **Editable Assumptions**: Added functionality for users to edit operating assumptions (milk price, feed cost) for both the prediction and actual investment modes.
+- **Rupee Values in Table**: Updated the monthly breakdown table to show absolute rupee amounts for Capital Gain, Milk Revenue, and Costs, not just percentages.
+- **Purchase-Based Calculations**: Made all calculations in the monthly breakdown table relative to the user's specified purchase date, graying out prior months.
+- **Bug Fix (Month 15 ROI)**: Corrected an issue where ROI was 0 for the final month by projecting forward to the next biological peak.
+- **Bug Fix (Date Matching)**: Fixed a bug where the purchase date matching logic was ignoring the year, causing incorrect calculations.
+
+**Earlier issues found/mentioned but not fixed**
+None.
+
+**Known issue recurrence from previous fork**
+N/A
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+- **Backend**: FastAPI
+- **Frontend**: React, Recharts for data visualization
+- **Core Logic**: A complex, deterministic, rule-based engine in Python () that simulates cattle lifecycle economics.
+
+**key DB schema**
+- No database is in use.
+
+**changes in tech stack**
+- None.
+
+**All files of reference**
+- : **The most critical file.** Contains all pricing, ROI, and simulation logic. Was recently updated to handle dynamic start dates.
+- : Defines all API endpoints. The  endpoint was updated.
+- : The component currently being modified to trigger dynamic data fetching.
+- : The parent component that orchestrates the dashboard and holds key state. It will need to pass  to .
+
+**Areas that need refactoring**:
+-  is now extremely large and complex. It should be broken down into smaller, more focused modules (e.g., , , ).
+- The frontend state management is becoming complex with props being passed down multiple levels (e.g., , ). Introducing a state management solution like React Context would be beneficial.
+
+**key api endpoints**
+- : **(Modified)** Takes cattle details and an optional  to generate a 15-month trajectory starting from that date.
+- : Takes user's cattle and investment details to calculate live ROI.
+- : Returns data for the full lifecycle graph.
+
+**Critical Info for New Agent**
+- The immediate task is to complete the frontend implementation for the dynamic 15-month trajectory. The backend changes are likely complete but untested in an E2E flow.
+- You must resume work in .
+- This component needs access to the main  from the form to make its own API calls. You will likely need to pass this down as a prop from  or .
+- After implementing the  hook to fetch data, you must thoroughly test the flow to ensure the chart and table update correctly when a user specifies a purchase date.
+
+**documents and test reports created in this job**
+-  (updated)
+- 
+
+**Last 10 User Messages and any pending HUMAN messages**
+1.  **User:** Show ROI values in rupees, not just percentages. (COMPLETED)
+2.  **User:** All calculations in the monthly table should be relative to the purchase date. (COMPLETED)
+3.  **User:** Date matching is wrong;  is showing data from . (COMPLETED - Bug fixed)
+4.  **User:** For the 15-month trend, show data starting from the purchase month + 14 more months. (IN PROGRESS - This is the current task)
+
+**Project Health Check:**
+- **Broken**: The primary 15-month trend visualization is in a partially implemented state and will not function as the user last requested until the work is completed.
+- **Mocked**: No mocked components.
+
+**3rd Party Integrations**
+- None.
+
+**Testing status**
+- **Testing agent used after significant changes**: YES (for the Actual Investment Mode feature)
+- **Troubleshoot agent used after agent stuck in loop**: NO
+- **Test files created**: []
+- **Known regressions**: None
+
+**Credentials to test flow:**
+N/A
+
+**What agent forgot to execute**
+- The agent did not fully complete the implementation of the dynamic start date for the 15-month trend. It updated the backend but did not finish wiring up the frontend to make the dynamic API calls.</analysis>

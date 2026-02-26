@@ -1,0 +1,97 @@
+{
+  "summary": "Comprehensive testing of 'User-Based ROI Intelligence (Actual Investment Mode)' feature completed. All backend API tests passed (21/21). Frontend UI tests passed showing full 3-layer ROI analysis, Strategy badge, Smart Insights in Hinglish, editable assumptions, and monthly breakdown.",
+
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Recharts Console Warning",
+        "issues": ["Console shows 'width(-1) and height(-1) of chart should be greater than 0' warnings during initial render - cosmetic issue only, charts render correctly after data loads"]
+      }
+    ]
+  },
+
+  "passed_tests": [
+    "✅ POST /api/actual-investment-roi returns 200 OK with valid data",
+    "✅ POST /api/actual-investment-roi returns investment_summary with holding_days and holding_months",
+    "✅ POST /api/actual-investment-roi returns capital_roi with capital_roi_percent and capital_gain",
+    "✅ POST /api/actual-investment-roi returns cashflow_roi with total_milk_revenue, total_operating_cost, net_cashflow",
+    "✅ POST /api/actual-investment-roi returns risk_adjusted with combined_roi, risk_adjusted_roi, risk_level",
+    "✅ POST /api/actual-investment-roi returns strategy with type and description",
+    "✅ POST /api/actual-investment-roi returns insights array (Hinglish)",
+    "✅ POST /api/actual-investment-roi returns monthly_breakdown array",
+    "✅ POST /api/actual-investment-roi handles insufficient holding period (<30 days) gracefully",
+    "✅ POST /api/actual-investment-roi handles invalid date format (returns 400)",
+    "✅ POST /api/actual-investment-roi accepts custom operating parameters",
+    "✅ POST /api/actual-investment-roi returns default operating params when not provided",
+    "✅ POST /api/actual-investment-roi returns current_state of the animal",
+    "✅ ROI formula verified: combined_roi = capital_roi + cashflow_roi",
+    "✅ Risk formula verified: risk_adjusted_roi = combined_roi * risk_probability_score",
+    "✅ Frontend Actual Investment Mode toggle works (data-testid: toggle-investment-mode)",
+    "✅ Frontend shows Investment Details form with date picker and price input",
+    "✅ Frontend Edit Assumptions expands to show editable fields (Milk Price, Feed Cost, Vet/Maint, Peak Milk)",
+    "✅ Frontend Calculate My ROI button triggers API call and displays results",
+    "✅ Frontend displays 3-layer ROI summary (Capital ROI, Cashflow ROI, Combined ROI, Risk-Adj ROI, Risk Level)",
+    "✅ Frontend shows Strategy badge with risk level (e.g., 'Moderate Opportunity' with 'High Risk')",
+    "✅ Frontend shows Smart Insights section with Hinglish text",
+    "✅ Frontend shows AI Expert Ki Salah with detailed investment analysis",
+    "✅ Frontend shows View Monthly Breakdown button with collapsible monthly data"
+  ],
+
+  "test_report_links": [
+    "/app/backend/tests/test_actual_investment_roi.py",
+    "/app/test_reports/pytest/test_actual_investment_roi.xml"
+  ],
+
+  "action_items": [],
+
+  "critical_code_review_comments": [
+    "Code is well-structured with comprehensive ROI calculations",
+    "Good use of data-testid attributes for all interactive elements",
+    "Proper error handling for edge cases (insufficient data, invalid dates)",
+    "Console warnings from Recharts library during initial render are cosmetic and don't affect functionality"
+  ],
+
+  "updated_files": ["/app/backend/tests/test_actual_investment_roi.py"],
+
+  "success_rate": {
+    "backend": "100% (21/21 tests passed)",
+    "frontend": "100% (all Actual Investment Mode UI flows working)"
+  },
+
+  "seed_data_creation": "None required - API uses computational model based on user input",
+
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+
+  "context_for_next_testing_agent": "New 'Actual Investment Mode' feature fully tested and working. Backend endpoint POST /api/actual-investment-roi accepts purchase_date (YYYY-MM-DD) and purchase_price, returns full 3-layer ROI analysis. Frontend component ActualInvestmentROI.jsx integrates correctly with PriceTrendDashboard.jsx. Test file test_actual_investment_roi.py has 21 comprehensive tests covering all response fields and edge cases.",
+
+  "feature_verification": {
+    "feature_name": "User-Based ROI Intelligence (Actual Investment Mode)",
+    "backend_endpoint": "POST /api/actual-investment-roi",
+    "frontend_component": "ActualInvestmentROI.jsx",
+    "tested_scenarios": {
+      "holding_3_months": "Capital ROI +3.5%, Cashflow ROI +8.3%, Combined +11.8%, Risk-Adj +9.1%",
+      "insufficient_holding": "Returns error message gracefully for <30 days",
+      "custom_assumptions": "Accepts milk_price_per_liter, feed_cost_per_day, vet_maintenance_monthly, peak_milk_capacity"
+    },
+    "ui_elements_verified": [
+      "Toggle switch (data-testid: toggle-investment-mode)",
+      "Date picker (data-testid: purchase-date-input)",
+      "Price input (data-testid: purchase-price-input)",
+      "Calculate button (data-testid: calculate-roi-btn)",
+      "ROI summary cards (Capital ROI, Cashflow ROI, Combined ROI, Risk-Adj ROI, Risk Level)",
+      "Strategy badge with description",
+      "Smart Insights section (Hinglish)",
+      "AI Expert Ki Salah section",
+      "Monthly Breakdown collapsible table",
+      "Edit Assumptions collapsible form"
+    ]
+  }
+}
